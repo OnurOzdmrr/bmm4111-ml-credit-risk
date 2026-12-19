@@ -1,0 +1,611 @@
+{
+  "random_state": 42,
+  "eda": {
+    "dataset_name": "Credit Risk Dataset",
+    "source": "OpenML ID 43454 (Kaggle: laotse/credit-risk-dataset)",
+    "raw_shape": [
+      32581,
+      12
+    ],
+    "exact_duplicates_removed": 165,
+    "impossible_age_gt_100": 5,
+    "impossible_emp_gt_60": 2,
+    "impossible_rows_removed_after_dedup": 7,
+    "clean_shape": [
+      32409,
+      12
+    ],
+    "n_features_X": 10,
+    "num_cols": [
+      "person_age",
+      "person_income",
+      "person_emp_length",
+      "loan_amnt",
+      "loan_percent_income",
+      "cb_person_cred_hist_length"
+    ],
+    "cat_cols": [
+      "person_home_ownership",
+      "loan_intent",
+      "loan_grade",
+      "cb_person_default_on_file"
+    ],
+    "missing_values_clean": {
+      "person_emp_length": 887,
+      "loan_int_rate": 3094
+    },
+    "class_distribution": {
+      "0": 25321,
+      "1": 7088
+    },
+    "class_percentages": {
+      "0": 78.13,
+      "1": 21.87
+    },
+    "loan_int_rate_stats": {
+      "count": 29315,
+      "missing": 3094,
+      "min": 5.42,
+      "median": 10.99,
+      "mean": 11.02,
+      "std": 3.24,
+      "max": 23.22
+    },
+    "iqr_outliers": {
+      "person_age": {
+        "count": 1486,
+        "pct": 4.59
+      },
+      "person_income": {
+        "count": 1474,
+        "pct": 4.55
+      },
+      "person_emp_length": {
+        "count": 850,
+        "pct": 2.7
+      },
+      "loan_amnt": {
+        "count": 1678,
+        "pct": 5.18
+      },
+      "loan_percent_income": {
+        "count": 649,
+        "pct": 2.0
+      },
+      "cb_person_cred_hist_length": {
+        "count": 1138,
+        "pct": 3.51
+      },
+      "loan_int_rate": {
+        "count": 6,
+        "pct": 0.02
+      }
+    },
+    "numeric_describe": {
+      "person_age": {
+        "count": 32409.0,
+        "mean": 27.731,
+        "std": 6.21,
+        "min": 20.0,
+        "25%": 23.0,
+        "50%": 26.0,
+        "75%": 30.0,
+        "max": 94.0
+      },
+      "person_income": {
+        "count": 32409.0,
+        "mean": 65894.277,
+        "std": 52517.87,
+        "min": 4000.0,
+        "25%": 38500.0,
+        "50%": 55000.0,
+        "75%": 79200.0,
+        "max": 2039784.0
+      },
+      "person_emp_length": {
+        "count": 31522.0,
+        "mean": 4.783,
+        "std": 4.037,
+        "min": 0.0,
+        "25%": 2.0,
+        "50%": 4.0,
+        "75%": 7.0,
+        "max": 41.0
+      },
+      "loan_amnt": {
+        "count": 32409.0,
+        "mean": 9592.487,
+        "std": 6320.885,
+        "min": 500.0,
+        "25%": 5000.0,
+        "50%": 8000.0,
+        "75%": 12250.0,
+        "max": 35000.0
+      },
+      "loan_percent_income": {
+        "count": 32409.0,
+        "mean": 0.17,
+        "std": 0.107,
+        "min": 0.0,
+        "25%": 0.09,
+        "50%": 0.15,
+        "75%": 0.23,
+        "max": 0.83
+      },
+      "cb_person_cred_hist_length": {
+        "count": 32409.0,
+        "mean": 5.811,
+        "std": 4.058,
+        "min": 2.0,
+        "25%": 3.0,
+        "50%": 4.0,
+        "75%": 8.0,
+        "max": 30.0
+      },
+      "loan_int_rate": {
+        "count": 29315.0,
+        "mean": 11.017,
+        "std": 3.242,
+        "min": 5.42,
+        "25%": 7.9,
+        "50%": 10.99,
+        "75%": 13.47,
+        "max": 23.22
+      }
+    }
+  },
+  "classification": {
+    "n_train": 25927,
+    "n_test": 6482,
+    "ann_hyperparameter_study": [
+      {
+        "config": "ANN-1: (16,), α=1e-4, ES=True",
+        "train_f1": 0.7842,
+        "cv_f1": 0.7734,
+        "cv_f1_std": 0.0122,
+        "gap_f1": 0.0108,
+        "cv_macro_f1": 0.86,
+        "cv_acc": 0.9136
+      },
+      {
+        "config": "ANN-2: (64,), α=1e-4, ES=True",
+        "train_f1": 0.7922,
+        "cv_f1": 0.779,
+        "cv_f1_std": 0.007,
+        "gap_f1": 0.0131,
+        "cv_macro_f1": 0.8634,
+        "cv_acc": 0.9154
+      },
+      {
+        "config": "ANN-3: (64, 32), α=1e-4, ES=True",
+        "train_f1": 0.8063,
+        "cv_f1": 0.7854,
+        "cv_f1_std": 0.0064,
+        "gap_f1": 0.0209,
+        "cv_macro_f1": 0.8674,
+        "cv_acc": 0.9182
+      },
+      {
+        "config": "ANN-4: (128, 64), α=1e-4, ES=False",
+        "train_f1": 0.9083,
+        "cv_f1": 0.7605,
+        "cv_f1_std": 0.0112,
+        "gap_f1": 0.1479,
+        "cv_macro_f1": 0.8492,
+        "cv_acc": 0.9013
+      },
+      {
+        "config": "ANN-5: (128, 64), α=0.1, ES=True",
+        "train_f1": 0.8084,
+        "cv_f1": 0.7863,
+        "cv_f1_std": 0.0084,
+        "gap_f1": 0.0221,
+        "cv_macro_f1": 0.8681,
+        "cv_acc": 0.9187
+      }
+    ],
+    "models": [
+      {
+        "model": "Baseline (En Sık Sınıf)",
+        "cv_f1": 0.0,
+        "cv_f1_std": 0.0,
+        "cv_macro_f1": 0.4386,
+        "train_f1": 0.0,
+        "test_f1": 0.0,
+        "train_macro_f1": 0.4386,
+        "test_macro_f1": 0.4386,
+        "train_acc": 0.7813,
+        "test_acc": 0.7812,
+        "test_precision": 0.0,
+        "test_recall": 0.0,
+        "test_roc_auc": 0.5,
+        "confusion_matrix_test": [
+          [
+            5064,
+            0
+          ],
+          [
+            1418,
+            0
+          ]
+        ]
+      },
+      {
+        "model": "Logistic Regression",
+        "cv_f1": 0.6472,
+        "cv_f1_std": 0.0079,
+        "cv_macro_f1": 0.7826,
+        "train_f1": 0.6481,
+        "test_f1": 0.6439,
+        "train_macro_f1": 0.7832,
+        "test_macro_f1": 0.7803,
+        "train_acc": 0.8674,
+        "test_acc": 0.865,
+        "test_precision": 0.7613,
+        "test_recall": 0.5578,
+        "test_roc_auc": 0.87,
+        "confusion_matrix_test": [
+          [
+            4816,
+            248
+          ],
+          [
+            627,
+            791
+          ]
+        ]
+      },
+      {
+        "model": "Random Forest (Kısıtsız)",
+        "cv_f1": 0.8213,
+        "cv_f1_std": 0.0041,
+        "cv_macro_f1": 0.8896,
+        "train_f1": 1.0,
+        "test_f1": 0.8327,
+        "train_macro_f1": 1.0,
+        "test_macro_f1": 0.8965,
+        "train_acc": 1.0,
+        "test_acc": 0.9358,
+        "test_precision": 0.9691,
+        "test_recall": 0.7299,
+        "test_roc_auc": 0.9328,
+        "confusion_matrix_test": [
+          [
+            5031,
+            33
+          ],
+          [
+            383,
+            1035
+          ]
+        ]
+      },
+      {
+        "model": "Random Forest (Düzenlileştirilmiş)",
+        "cv_f1": 0.8179,
+        "cv_f1_std": 0.0047,
+        "cv_macro_f1": 0.8877,
+        "train_f1": 0.8447,
+        "test_f1": 0.8278,
+        "train_macro_f1": 0.9041,
+        "test_macro_f1": 0.8938,
+        "train_acc": 0.9408,
+        "test_acc": 0.9347,
+        "test_precision": 0.9788,
+        "test_recall": 0.7172,
+        "test_roc_auc": 0.9327,
+        "confusion_matrix_test": [
+          [
+            5042,
+            22
+          ],
+          [
+            401,
+            1017
+          ]
+        ]
+      },
+      {
+        "model": "ANN (MLP: 128-64, α=0.1, ES)",
+        "cv_f1": 0.7863,
+        "cv_f1_std": 0.0084,
+        "cv_macro_f1": 0.8681,
+        "train_f1": 0.7993,
+        "test_f1": 0.7886,
+        "train_macro_f1": 0.8762,
+        "test_macro_f1": 0.8696,
+        "train_acc": 0.9241,
+        "test_acc": 0.9198,
+        "test_precision": 0.9309,
+        "test_recall": 0.6841,
+        "test_roc_auc": 0.9203,
+        "confusion_matrix_test": [
+          [
+            4992,
+            72
+          ],
+          [
+            448,
+            970
+          ]
+        ]
+      }
+    ]
+  },
+  "regression": {
+    "n_total": 29315,
+    "n_dropped_missing_target": 3094,
+    "n_train": 23452,
+    "n_test": 5863,
+    "ridge_alpha_cv_rmse": {
+      "0.1": 0.9989,
+      "1.0": 0.999,
+      "10.0": 1.0009,
+      "100.0": 1.0447
+    },
+    "models": [
+      {
+        "model": "Baseline (Ortalama)",
+        "cv_rmse": 3.242,
+        "cv_rmse_std": 0.0338,
+        "train_mae": 2.6952,
+        "test_mae": 2.6903,
+        "train_mse": 10.5113,
+        "test_mse": 10.4968,
+        "train_rmse": 3.2421,
+        "test_rmse": 3.2399,
+        "train_r2": 0.0,
+        "test_r2": -0.0001,
+        "train_mape_pct": 28.09,
+        "test_mape_pct": 28.15
+      },
+      {
+        "model": "Ridge (α=0.1)",
+        "cv_rmse": 0.9989,
+        "cv_rmse_std": 0.0086,
+        "train_mae": 0.7855,
+        "test_mae": 0.8089,
+        "train_mse": 0.9954,
+        "test_mse": 1.0717,
+        "train_rmse": 0.9977,
+        "test_rmse": 1.0352,
+        "train_r2": 0.9053,
+        "test_r2": 0.8979,
+        "train_mape_pct": 8.0,
+        "test_mape_pct": 8.25
+      },
+      {
+        "model": "Random Forest (Kısıtsız)",
+        "cv_rmse": 0.9985,
+        "cv_rmse_std": 0.0091,
+        "train_mae": 0.2875,
+        "test_mae": 0.7855,
+        "train_mse": 0.1356,
+        "test_mse": 1.0274,
+        "train_rmse": 0.3683,
+        "test_rmse": 1.0136,
+        "train_r2": 0.9871,
+        "test_r2": 0.9021,
+        "train_mape_pct": 2.92,
+        "test_mape_pct": 8.03
+      },
+      {
+        "model": "Random Forest (Düzenlileştirilmiş)",
+        "cv_rmse": 0.99,
+        "cv_rmse_std": 0.0083,
+        "train_mae": 0.7251,
+        "test_mae": 0.7944,
+        "train_mse": 0.8463,
+        "test_mse": 1.0355,
+        "train_rmse": 0.9199,
+        "test_rmse": 1.0176,
+        "train_r2": 0.9195,
+        "test_r2": 0.9013,
+        "train_mape_pct": 7.36,
+        "test_mape_pct": 8.11
+      },
+      {
+        "model": "ANN (MLP: 64-32, α=1e-3, ES)",
+        "cv_rmse": 1.001,
+        "cv_rmse_std": 0.0087,
+        "train_mae": 0.7773,
+        "test_mae": 0.812,
+        "train_mse": 0.9707,
+        "test_mse": 1.0804,
+        "train_rmse": 0.9853,
+        "test_rmse": 1.0394,
+        "train_r2": 0.9076,
+        "test_r2": 0.8971,
+        "train_mape_pct": 7.91,
+        "test_mape_pct": 8.27
+      }
+    ],
+    "sensitivity_without_loan_grade_ridge": {
+      "test_rmse": 2.7291,
+      "test_r2": 0.2904
+    }
+  },
+  "clustering": {
+    "chosen_k": 4,
+    "final_silhouette": 0.2707,
+    "pca_explained_variance_pct": [
+      33.53,
+      26.23
+    ],
+    "unscaled_k4_counts": {
+      "0": 10181,
+      "1": 47,
+      "2": 21146,
+      "3": 1035
+    },
+    "unscaled_k4_income_means": {
+      "0": 94096.5,
+      "1": 849056.7,
+      "2": 43337.2,
+      "3": 213774.3
+    },
+    "k_search_metrics": [
+      {
+        "k": 2,
+        "inertia": 152857.2,
+        "silhouette": 0.3173
+      },
+      {
+        "k": 3,
+        "inertia": 124220.2,
+        "silhouette": 0.2575
+      },
+      {
+        "k": 4,
+        "inertia": 109599.2,
+        "silhouette": 0.2706
+      },
+      {
+        "k": 5,
+        "inertia": 99138.9,
+        "silhouette": 0.276
+      },
+      {
+        "k": 6,
+        "inertia": 90020.6,
+        "silhouette": 0.2301
+      },
+      {
+        "k": 7,
+        "inertia": 81503.3,
+        "silhouette": 0.2297
+      },
+      {
+        "k": 8,
+        "inertia": 76014.4,
+        "silhouette": 0.2064
+      }
+    ],
+    "cluster_profiles": {
+      "0": {
+        "count": 8489,
+        "pct": 26.2,
+        "means": {
+          "person_age": 25.76,
+          "person_income": 58704.59,
+          "person_emp_length": 4.11,
+          "loan_amnt": 15728.94,
+          "loan_percent_income": 0.3,
+          "cb_person_cred_hist_length": 4.55
+        },
+        "z_means": {
+          "person_age": -0.32,
+          "person_income": -0.14,
+          "person_emp_length": -0.16,
+          "loan_amnt": 0.97,
+          "loan_percent_income": 1.18,
+          "cb_person_cred_hist_length": -0.31
+        },
+        "home_ownership_pct": {
+          "MORTGAGE": 37.4,
+          "OTHER": 0.5,
+          "OWN": 8.4,
+          "RENT": 53.7
+        },
+        "top_loan_grades_pct": {
+          "B": 35.2,
+          "A": 24.7,
+          "C": 19.6
+        }
+      },
+      "1": {
+        "count": 16767,
+        "pct": 51.7,
+        "means": {
+          "person_age": 25.47,
+          "person_income": 57303.15,
+          "person_emp_length": 3.64,
+          "loan_amnt": 6049.86,
+          "loan_percent_income": 0.12,
+          "cb_person_cred_hist_length": 4.32
+        },
+        "z_means": {
+          "person_age": -0.36,
+          "person_income": -0.16,
+          "person_emp_length": -0.28,
+          "loan_amnt": -0.56,
+          "loan_percent_income": -0.48,
+          "cb_person_cred_hist_length": -0.37
+        },
+        "home_ownership_pct": {
+          "MORTGAGE": 38.0,
+          "OTHER": 0.2,
+          "OWN": 7.6,
+          "RENT": 54.2
+        },
+        "top_loan_grades_pct": {
+          "A": 36.7,
+          "B": 30.7,
+          "C": 20.1
+        }
+      },
+      "2": {
+        "count": 3093,
+        "pct": 9.5,
+        "means": {
+          "person_age": 41.45,
+          "person_income": 63480.87,
+          "person_emp_length": 4.23,
+          "loan_amnt": 9353.37,
+          "loan_percent_income": 0.17,
+          "cb_person_cred_hist_length": 14.66
+        },
+        "z_means": {
+          "person_age": 2.21,
+          "person_income": -0.05,
+          "person_emp_length": -0.13,
+          "loan_amnt": -0.04,
+          "loan_percent_income": -0.03,
+          "cb_person_cred_hist_length": 2.18
+        },
+        "home_ownership_pct": {
+          "MORTGAGE": 38.2,
+          "OTHER": 0.3,
+          "OWN": 8.2,
+          "RENT": 53.3
+        },
+        "top_loan_grades_pct": {
+          "B": 31.5,
+          "A": 31.4,
+          "C": 20.9
+        }
+      },
+      "3": {
+        "count": 4060,
+        "pct": 12.5,
+        "means": {
+          "person_age": 30.74,
+          "person_income": 118245.34,
+          "person_emp_length": 11.15,
+          "loan_amnt": 11574.38,
+          "loan_percent_income": 0.12,
+          "cb_person_cred_hist_length": 7.86
+        },
+        "z_means": {
+          "person_age": 0.48,
+          "person_income": 1.0,
+          "person_emp_length": 1.6,
+          "loan_amnt": 0.31,
+          "loan_percent_income": -0.45,
+          "cb_person_cred_hist_length": 0.51
+        },
+        "home_ownership_pct": {
+          "MORTGAGE": 64.9,
+          "OTHER": 0.3,
+          "OWN": 8.2,
+          "RENT": 26.7
+        },
+        "top_loan_grades_pct": {
+          "A": 36.4,
+          "B": 31.2,
+          "C": 18.4
+        }
+      }
+    }
+  }
+}
